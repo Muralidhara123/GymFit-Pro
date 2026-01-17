@@ -30,6 +30,10 @@
                 <button class="tab-btn" data-view="supplements">
                     <i class="ph ph-pill"></i> Supplements
                 </button>
+                <div class="divider"></div>
+                <button class="tab-btn" data-view="notes">
+                    <i class="ph ph-notepad"></i> Notes
+                </button>
             </nav>
 
             <div class="week-navigator glass-panel">
@@ -108,6 +112,51 @@
                 </div>
             </section>
         </main>
+
+        <!-- View 3: Notes -->
+        <main id="notes-view" class="notes-dashboard hidden">
+            <div class="notes-header">
+                <h2>Sticky Notes</h2>
+                <button id="add-note-btn" class="btn-primary"><i class="ph ph-plus"></i> Add Note</button>
+            </div>
+            <div class="notes-grid" id="notes-container">
+                <!-- Notes will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Note -->
+    <div id="note-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>New Note</h2>
+                <button id="close-note-modal" class="btn-icon"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="add-note-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="note-title" placeholder="e.g. Gym Milestones" required>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="note-content" rows="6" placeholder="1. Gym starts -- 27 nov 2025..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-picker">
+                        <div class="color-option selected" data-color="#fef3c7" style="background: #fef3c7;"></div>
+                        <!-- Yellow -->
+                        <div class="color-option" data-color="#d1fae5" style="background: #d1fae5;"></div>
+                        <!-- Green -->
+                        <div class="color-option" data-color="#dbeafe" style="background: #dbeafe;"></div> <!-- Blue -->
+                        <div class="color-option" data-color="#fce7f3" style="background: #fce7f3;"></div> <!-- Pink -->
+                        <div class="color-option" data-color="#1e293b"
+                            style="background: #1e293b; border: 1px solid #475569;"></div> <!-- Dark -->
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Save Note</button>
+            </form>
+        </div>
     </div>
 
     <script src="app.js"></script>
