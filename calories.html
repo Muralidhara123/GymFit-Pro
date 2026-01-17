@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Login View -->
+    <div id="login-view" class="login-container">
+        <div class="glass-panel login-card">
+            <div class="logo login-logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+            <p class="login-subtitle">Advanced Biometric Tracking</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Enter Pilot Name" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary login-btn">
+                    INITIATE SYSTEM <i class="ph ph-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="main-app">
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+
+            <!-- Tab Navigation -->
+            <nav class="view-switcher">
+                <a href="index.html" class="tab-btn" data-view="gym">
+                    <i class="ph ph-barbell"></i> Workouts
+                </a>
+                <a href="supplements.html" class="tab-btn" data-view="supplements">
+                    <i class="ph ph-pill"></i> Supplements
+                </a>
+                <a href="#" class="tab-btn active" data-view="calories">
+                    <i class="ph ph-bowl-food"></i> Macros
+                </a>
+                <a href="notes.html" class="tab-btn" data-view="notes">
+                    <i class="ph ph-notepad"></i> Notes
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Calories View -->
+            <div id="calories-view" class="dashboard">
+                <!-- Week Nav -->
+                <div class="week-navigator glass-panel" style="grid-column: 1 / -1; margin-bottom: 10px;">
+                    <button class="nav-btn" id="prev-week"><i class="ph ph-caret-left"></i></button>
+                    <span class="week-display" id="current-week-label">1st Week</span>
+                    <button class="nav-btn" id="next-week"><i class="ph ph-caret-right"></i></button>
+                    <button class="nav-btn-highlight" id="add-new-week"><i class="ph ph-plus"></i></button>
+                </div>
+
+                <!-- Stats / Targets -->
+                <div class="stats-overview">
+                    <div class="glass-panel stat-card">
+                        <h3><i class="ph ph-fire"></i> Calories</h3>
+                        <div class="stat-value" id="cal-total">0</div>
+                        <div class="stat-sub">/ <span id="cal-goal">2500</span> kcal</div>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <h3><i class="ph ph-fish"></i> Protein</h3>
+                        <div class="stat-value" id="protein-total">0</div>
+                        <div class="stat-sub">/ <span id="protein-goal">150</span> g</div>
+                    </div>
+
+                    <!-- Quick Add -->
+                    <div class="glass-panel wrapper-add-meal">
+                        <h3>Quick Add</h3>
+                        <form id="add-meal-form" class="meal-form">
+                            <input type="text" id="meal-name" placeholder="Meal Name (e.g. Eggs)" required>
+                            <div class="meal-inputs">
+                                <input type="number" id="meal-cals" placeholder="Kcal" required>
+                                <input type="number" id="meal-protein" placeholder="Prot (g)" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Add Meal</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="glass-panel" style="margin-bottom: 20px;">
+                    <h3>Weekly Breakdown</h3>
+                    <div class="days-list" id="macro-week-container">
+                        <!-- JS Generated Mon-Sun totals -->
+                    </div>
+                </div>
+
+                <!-- Log List -->
+                <div class="log-section glass-panel">
+                    <div class="section-header">
+                        <h2 id="macro-day-title">Today's Meals</h2>
+                        <button id="reset-macros" class="btn-text">Reset Day</button>
+                    </div>
+                    <div class="days-list" id="meals-container">
+                        <!-- JS Generated -->
+                    </div>
+                </div>
+
+                <!-- All Weeks History -->
+                <div class="glass-panel" style="grid-column: 1 / -1; margin-top: 20px;">
+                    <h3>History (All Weeks)</h3>
+                    <div class="days-list" id="macro-history-container" style="max-height: 300px; overflow-y: auto;">
+                        <!-- JS Generated -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -14,7 +14,33 @@
 </head>
 
 <body>
-    <div class="app-container">
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Login View -->
+    <div id="login-view" class="login-container">
+        <div class="glass-panel login-card">
+            <div class="logo login-logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+            <p class="login-subtitle">Advanced Biometric Tracking</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Enter Pilot Name" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary login-btn">
+                    INITIATE SYSTEM <i class="ph ph-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="main-app">
         <header class="app-header">
             <div class="logo">
                 <i class="ph ph-barbell"></i>
@@ -22,141 +48,68 @@
             </div>
 
             <!-- Tab Navigation -->
-            <nav class="view-switcher glass-panel">
-                <button class="tab-btn active" data-view="gym">
+            <nav class="view-switcher">
+                <a href="#" class="tab-btn active" data-view="gym">
                     <i class="ph ph-barbell"></i> Workouts
-                </button>
-                <div class="divider"></div>
-                <button class="tab-btn" data-view="supplements">
+                </a>
+                <a href="supplements.html" class="tab-btn" data-view="supplements">
                     <i class="ph ph-pill"></i> Supplements
-                </button>
-                <div class="divider"></div>
-                <button class="tab-btn" data-view="notes">
+                </a>
+                <a href="calories.html" class="tab-btn" data-view="calories">
+                    <i class="ph ph-bowl-food"></i> Macros
+                </a>
+                <a href="notes.html" class="tab-btn" data-view="notes">
                     <i class="ph ph-notepad"></i> Notes
-                </button>
+                </a>
             </nav>
-
-            <div class="week-navigator glass-panel">
-                <button id="prev-week" class="nav-btn"><i class="ph ph-caret-left"></i></button>
-                <div class="week-display">
-                    <span id="current-week-label">Week 1</span>
-                    <i class="ph ph-calendar-blank"></i>
-                </div>
-                <button id="next-week" class="nav-btn"><i class="ph ph-caret-right"></i></button>
-                <button id="add-new-week" class="nav-btn-highlight"><i class="ph ph-plus"></i></button>
-            </div>
         </header>
 
-        <!-- View 1: Gym/Workouts -->
-        <main id="gym-view" class="dashboard">
-            <!-- Left Column: Stats & Weight -->
-            <section class="stats-overview">
-                <div class="weight-card glass-panel">
-                    <h3><i class="ph ph-scales"></i> Weekly Weight</h3>
-                    <div class="weight-input-container">
-                        <input type="number" id="week-weight" step="0.1" placeholder="0.0">
-                        <span class="unit">kg</span>
+        <main>
+            <!-- Gym View -->
+            <div id="gym-view" class="dashboard">
+                <!-- Left Column: Stats & Weight -->
+                <section class="stats-overview">
+                    <div class="week-navigator">
+                        <button class="nav-btn" id="prev-week"><i class="ph ph-caret-left"></i></button>
+                        <span class="week-display" id="current-week-label">1st Week</span>
+                        <button class="nav-btn" id="next-week"><i class="ph ph-caret-right"></i></button>
+                        <button class="nav-btn-highlight" id="add-new-week"><i class="ph ph-plus"></i></button>
                     </div>
-                </div>
 
-                <div class="stat-card glass-panel">
-                    <h3>Workouts Done</h3>
-                    <div class="stat-value" id="workouts-count">0</div>
-                    <p class="stat-sub">This week</p>
-                </div>
-
-                <div class="chart-container glass-panel">
-                    <h3>Weight Trend</h3>
-                    <div class="chart-wrapper">
-                        <canvas id="weightChart"></canvas>
+                    <div class="weight-card glass-panel">
+                        <h3><i class="ph ph-scales"></i> Weekly Weight</h3>
+                        <div class="weight-input-container">
+                            <input type="number" id="week-weight" step="0.1" placeholder="0.0">
+                            <span class="unit">kg</span>
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- Right Column: Daily Log -->
-            <section class="log-section glass-panel">
-                <div class="section-header">
-                    <h2>Weekly Workout Log</h2>
-                    <button id="clear-week" class="btn-text">Clear</button>
-                </div>
-                <div class="days-list" id="days-container">
-                    <!-- Daily Logs injected here -->
-                </div>
-            </section>
-        </main>
+                    <div class="stat-card glass-panel">
+                        <h3>Workouts Done</h3>
+                        <div class="stat-value" id="workouts-count">0</div>
+                        <p class="stat-sub">Sessions Completed</p>
+                    </div>
 
-        <!-- View 2: Supplements -->
-        <main id="supplements-view" class="dashboard hidden">
-            <!-- Left Column: Stats -->
-            <section class="stats-overview">
-                <div class="stat-card glass-panel">
-                    <h3>Adherence</h3>
-                    <div class="stat-value" id="supplements-adherence">0%</div>
-                    <p class="stat-sub">Daily Intakes</p>
-                </div>
+                    <div class="chart-container glass-panel">
+                        <h3>Weight Trend</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                    </div>
+                </section>
 
-                <div class="glass-panel info-card">
-                    <h3><i class="ph ph-info"></i> Intake Tips</h3>
-                    <p>Take Omega-3 with fatty meals for better absorption. Calcium is best taken in smaller doses.</p>
-                </div>
-            </section>
-
-            <!-- Right Column: List -->
-            <section class="log-section glass-panel">
-                <div class="section-header">
-                    <h2>Daily Supplements</h2>
-                    <button id="copy-prev-supplements" class="btn-text">Copy from Prev Week</button>
-                </div>
-                <div class="days-list" id="supplements-container">
-                    <!-- Supplement Logs injected here -->
-                </div>
-            </section>
-        </main>
-
-        <!-- View 3: Notes -->
-        <main id="notes-view" class="notes-dashboard hidden">
-            <div class="notes-header">
-                <h2>Sticky Notes</h2>
-                <button id="add-note-btn" class="btn-primary"><i class="ph ph-plus"></i> Add Note</button>
-            </div>
-            <div class="notes-grid" id="notes-container">
-                <!-- Notes will be injected here -->
+                <!-- Right Column: Daily Log -->
+                <section class="log-section glass-panel">
+                    <div class="section-header">
+                        <h2>Workout Log</h2>
+                        <button id="clear-week" class="btn-text">Clear</button>
+                    </div>
+                    <div class="days-list" id="days-container">
+                        <!-- JS Generated -->
+                    </div>
+                </section>
             </div>
         </main>
-    </div>
-
-    <!-- Modal for Adding Note -->
-    <div id="note-modal" class="modal hidden">
-        <div class="modal-content glass-panel">
-            <div class="modal-header">
-                <h2>New Note</h2>
-                <button id="close-note-modal" class="btn-icon"><i class="ph ph-x"></i></button>
-            </div>
-            <form id="add-note-form">
-                <div class="form-group">
-                    <label>Title</label>
-                    <input type="text" id="note-title" placeholder="e.g. Gym Milestones" required>
-                </div>
-                <div class="form-group">
-                    <label>Content</label>
-                    <textarea id="note-content" rows="6" placeholder="1. Gym starts -- 27 nov 2025..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Color</label>
-                    <div class="color-picker">
-                        <div class="color-option selected" data-color="#fef3c7" style="background: #fef3c7;"></div>
-                        <!-- Yellow -->
-                        <div class="color-option" data-color="#d1fae5" style="background: #d1fae5;"></div>
-                        <!-- Green -->
-                        <div class="color-option" data-color="#dbeafe" style="background: #dbeafe;"></div> <!-- Blue -->
-                        <div class="color-option" data-color="#fce7f3" style="background: #fce7f3;"></div> <!-- Pink -->
-                        <div class="color-option" data-color="#1e293b"
-                            style="background: #1e293b; border: 1px solid #475569;"></div> <!-- Dark -->
-                    </div>
-                </div>
-                <button type="submit" class="btn-primary">Save Note</button>
-            </form>
-        </div>
     </div>
 
     <script src="app.js"></script>

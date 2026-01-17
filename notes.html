@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container" id="main-app">
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+
+            <!-- Tab Navigation -->
+            <nav class="view-switcher">
+                <a href="index.html" class="tab-btn" data-view="gym">
+                    <i class="ph ph-barbell"></i> Workouts
+                </a>
+                <a href="supplements.html" class="tab-btn" data-view="supplements">
+                    <i class="ph ph-pill"></i> Supplements
+                </a>
+                <a href="calories.html" class="tab-btn" data-view="calories">
+                    <i class="ph ph-bowl-food"></i> Macros
+                </a>
+                <a href="#" class="tab-btn active" data-view="notes">
+                    <i class="ph ph-notepad"></i> Notes
+                </a>
+            </nav>
+
+            <div class="week-navigator glass-panel">
+                <button id="prev-week" class="nav-btn"><i class="ph ph-caret-left"></i></button>
+                <div class="week-display">
+                    <span id="current-week-label">Week 1</span>
+                    <i class="ph ph-calendar-blank"></i>
+                </div>
+                <button id="next-week" class="nav-btn"><i class="ph ph-caret-right"></i></button>
+                <button id="add-new-week" class="nav-btn-highlight"><i class="ph ph-plus"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Notes View -->
+            <div id="notes-view" class="notes-dashboard">
+                <div class="notes-header">
+                    <h2>My Notes</h2>
+                    <button id="add-note-btn" class="btn-primary">
+                        <i class="ph ph-plus"></i> Add Note
+                    </button>
+                </div>
+                <div id="notes-container" class="notes-grid">
+                    <!-- Notes JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Note -->
+    <div id="note-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>New Note</h2>
+                <button id="close-note-modal" class="btn-icon"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="add-note-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="note-title" placeholder="e.g. Gym Milestones" required>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="note-content" rows="6" placeholder="1. Gym starts -- 27 nov 2025..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-picker">
+                        <div class="color-option selected" data-color="#fef3c7" style="background: #fef3c7;"></div>
+                        <!-- Yellow -->
+                        <div class="color-option" data-color="#d1fae5" style="background: #d1fae5;"></div>
+                        <!-- Green -->
+                        <div class="color-option" data-color="#dbeafe" style="background: #dbeafe;"></div> <!-- Blue -->
+                        <div class="color-option" data-color="#fce7f3" style="background: #fce7f3;"></div> <!-- Pink -->
+                        <div class="color-option" data-color="#1e293b"
+                            style="background: #1e293b; border: 1px solid #475569;"></div> <!-- Dark -->
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Save Note</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

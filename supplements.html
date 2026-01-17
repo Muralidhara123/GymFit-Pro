@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container" id="main-app">
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+
+            <!-- Tab Navigation -->
+            <nav class="view-switcher">
+                <a href="index.html" class="tab-btn" data-view="gym">
+                    <i class="ph ph-barbell"></i> Workouts
+                </a>
+                <a href="#" class="tab-btn active" data-view="supplements">
+                    <i class="ph ph-pill"></i> Supplements
+                </a>
+                <a href="calories.html" class="tab-btn" data-view="calories">
+                    <i class="ph ph-bowl-food"></i> Macros
+                </a>
+                <a href="notes.html" class="tab-btn" data-view="notes">
+                    <i class="ph ph-notepad"></i> Notes
+                </a>
+            </nav>
+
+            <div class="week-navigator glass-panel">
+                <button id="prev-week" class="nav-btn"><i class="ph ph-caret-left"></i></button>
+                <div class="week-display">
+                    <span id="current-week-label">Week 1</span>
+                    <i class="ph ph-calendar-blank"></i>
+                </div>
+                <button id="next-week" class="nav-btn"><i class="ph ph-caret-right"></i></button>
+                <button id="add-new-week" class="nav-btn-highlight"><i class="ph ph-plus"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Supplements View -->
+            <div id="supplements-view" class="dashboard">
+                <div class="stats-overview">
+                    <div class="stat-card glass-panel">
+                        <h3>Adherence</h3>
+                        <div class="stat-value" id="supplements-adherence">0%</div>
+                        <div class="stat-sub">Weekly Consistency</div>
+                    </div>
+                </div>
+
+                <div class="log-section glass-panel">
+                    <div class="section-header">
+                        <h2>Supplement Log</h2>
+                        <button id="copy-prev-supplements" class="btn-text">
+                            <i class="ph ph-copy"></i> Copy Previous
+                        </button>
+                    </div>
+                    <div class="days-list" id="supplements-container">
+                        <!-- Supplements JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
