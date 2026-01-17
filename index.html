@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-barbell"></i>
+                <h1>GymFit Pro</h1>
+            </div>
+
+            <!-- Tab Navigation -->
+            <nav class="view-switcher glass-panel">
+                <button class="tab-btn active" data-view="gym">
+                    <i class="ph ph-barbell"></i> Workouts
+                </button>
+                <div class="divider"></div>
+                <button class="tab-btn" data-view="supplements">
+                    <i class="ph ph-pill"></i> Supplements
+                </button>
+            </nav>
+
+            <div class="week-navigator glass-panel">
+                <button id="prev-week" class="nav-btn"><i class="ph ph-caret-left"></i></button>
+                <div class="week-display">
+                    <span id="current-week-label">Week 1</span>
+                    <i class="ph ph-calendar-blank"></i>
+                </div>
+                <button id="next-week" class="nav-btn"><i class="ph ph-caret-right"></i></button>
+                <button id="add-new-week" class="nav-btn-highlight"><i class="ph ph-plus"></i></button>
+            </div>
+        </header>
+
+        <!-- View 1: Gym/Workouts -->
+        <main id="gym-view" class="dashboard">
+            <!-- Left Column: Stats & Weight -->
+            <section class="stats-overview">
+                <div class="weight-card glass-panel">
+                    <h3><i class="ph ph-scales"></i> Weekly Weight</h3>
+                    <div class="weight-input-container">
+                        <input type="number" id="week-weight" step="0.1" placeholder="0.0">
+                        <span class="unit">kg</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <h3>Workouts Done</h3>
+                    <div class="stat-value" id="workouts-count">0</div>
+                    <p class="stat-sub">This week</p>
+                </div>
+
+                <div class="chart-container glass-panel">
+                    <h3>Weight Trend</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Daily Log -->
+            <section class="log-section glass-panel">
+                <div class="section-header">
+                    <h2>Weekly Workout Log</h2>
+                    <button id="clear-week" class="btn-text">Clear</button>
+                </div>
+                <div class="days-list" id="days-container">
+                    <!-- Daily Logs injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- View 2: Supplements -->
+        <main id="supplements-view" class="dashboard hidden">
+            <!-- Left Column: Stats -->
+            <section class="stats-overview">
+                <div class="stat-card glass-panel">
+                    <h3>Adherence</h3>
+                    <div class="stat-value" id="supplements-adherence">0%</div>
+                    <p class="stat-sub">Daily Intakes</p>
+                </div>
+
+                <div class="glass-panel info-card">
+                    <h3><i class="ph ph-info"></i> Intake Tips</h3>
+                    <p>Take Omega-3 with fatty meals for better absorption. Calcium is best taken in smaller doses.</p>
+                </div>
+            </section>
+
+            <!-- Right Column: List -->
+            <section class="log-section glass-panel">
+                <div class="section-header">
+                    <h2>Daily Supplements</h2>
+                    <button id="copy-prev-supplements" class="btn-text">Copy from Prev Week</button>
+                </div>
+                <div class="days-list" id="supplements-container">
+                    <!-- Supplement Logs injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
